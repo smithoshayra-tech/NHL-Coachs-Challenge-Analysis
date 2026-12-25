@@ -1,0 +1,7 @@
+PASS DQ-01 challenge IDs are unique
+PASS DQ-02 one row per game, second and type
+PASS DQ-03 every row has a valid type
+PASS DQ-04 every coach challenge has a team and outcome
+PASS DQ-05 failed penalty belongs to the challenging team
+PASS DQ-06 offside outcome agrees with goal on record
+PASS DQ-07 no coach challenge in final minute or overtime

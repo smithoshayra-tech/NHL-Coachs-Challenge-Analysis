@@ -1,0 +1,25 @@
+replayed 385 failed challenges, 0 mismatches
+✔ TC-01 coach challenge blocked in final minute of P3 (1.65967ms)
+✔ TC-02 coach challenge allowed one second before final minute (0.324133ms)
+✔ TC-03 coach challenge blocked in overtime (0.155482ms)
+✔ TC-04 league review outside window warns (0.229838ms)
+✔ TC-05 unknown type rejected (1.280763ms)
+✔ TC-06 offside needs a goal on the ice (0.18349ms)
+✔ TC-07 interference allowed on a no-goal call (0.451879ms)
+✔ TC-08 puck over glass needs a called penalty (0.151335ms)
+✔ TC-09 duplicate review at same stoppage rejected (0.67602ms)
+✔ TC-10 missing ruling rejected (0.506052ms)
+✔ TC-11 regular-season overtime capped at 5:00 (0.187317ms)
+✔ TC-12 playoff overtime allows 20:00 (0.178974ms)
+✔ TC-13 first failed challenge is 2 minutes (0.124833ms)
+✔ TC-14 second failed challenge is 4 minutes (0.117151ms)
+✔ TC-15 successful challenge has no penalty (0.122244ms)
+✔ TC-16 replay: penalty rule matches the recorded penalty on every failed challenge (43.365688ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.735168

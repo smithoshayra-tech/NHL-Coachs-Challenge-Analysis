@@ -1,0 +1,49 @@
+season,step,rows
+2021-22,1. events loaded,975809
+2021-22,2. games loaded,1401
+2021-22,3. stoppages carrying a challenge code,221
+2021-22,4. of which code was only in secondaryReason,76
+2021-22,5. duplicate challenge rows removed,0
+2021-22,6. challenges kept,221
+2021-22,7. failed-challenge penalties in feed,66
+2021-22,8. penalties matched to a coach challenge,66
+2022-23,1. events loaded,1104023
+2022-23,2. games loaded,1400
+2022-23,3. stoppages carrying a challenge code,224
+2022-23,4. of which code was only in secondaryReason,63
+2022-23,5. duplicate challenge rows removed,0
+2022-23,6. challenges kept,224
+2022-23,7. failed-challenge penalties in feed,61
+2022-23,8. penalties matched to a coach challenge,61
+2023-24,1. events loaded,1106678
+2023-24,2. games loaded,1400
+2023-24,3. stoppages carrying a challenge code,248
+2023-24,4. of which code was only in secondaryReason,25
+2023-24,5. duplicate challenge rows removed,0
+2023-24,6. challenges kept,248
+2023-24,7. failed-challenge penalties in feed,71
+2023-24,8. penalties matched to a coach challenge,71
+2024-25,1. events loaded,1116285
+2024-25,2. games loaded,1398
+2024-25,3. stoppages carrying a challenge code,265
+2024-25,4. of which code was only in secondaryReason,39
+2024-25,5. duplicate challenge rows removed,0
+2024-25,6. challenges kept,265
+2024-25,7. failed-challenge penalties in feed,79
+2024-25,8. penalties matched to a coach challenge,79
+2025-26,1. events loaded,1100073
+2025-26,2. games loaded,1394
+2025-26,3. stoppages carrying a challenge code,260
+2025-26,4. of which code was only in secondaryReason,32
+2025-26,5. duplicate challenge rows removed,0
+2025-26,6. challenges kept,260
+2025-26,7. failed-challenge penalties in feed,83
+2025-26,8. penalties matched to a coach challenge,83
+2026-27,1. events loaded,470180
+2026-27,2. games loaded,600
+2026-27,3. stoppages carrying a challenge code,82
+2026-27,4. of which code was only in secondaryReason,12
+2026-27,5. duplicate challenge rows removed,0
+2026-27,6. challenges kept,82
+2026-27,7. failed-challenge penalties in feed,25
+2026-27,8. penalties matched to a coach challenge,25

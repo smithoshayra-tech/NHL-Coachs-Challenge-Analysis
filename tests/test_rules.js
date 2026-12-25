@@ -1,0 +1,27 @@
+const test=require('node:test'), assert=require('node:assert'), fs=require('fs');
+const {validate}=require('../dashboard/rules.js');
+const base={game:'G1',team:'NYR',period:1,elapsed:600,initiator:'Coach',type:'Offside',onIce:'Goal',ruling:'Overturned'};
+const v=(o,log,opt)=>validate({...base,...o},log,opt), has=(r,id)=>r.errors.concat(r.warnings).some(m=>m.includes(id));
+test('TC-01 coach challenge blocked in final minute of P3',()=>assert(has(v({period:3,elapsed:1140}),'BR-01')));
+test('TC-02 coach challenge allowed one second before final minute',()=>assert.equal(v({period:3,elapsed:1139}).errors.length,0));
+test('TC-03 coach challenge blocked in overtime',()=>assert(has(v({period:4,elapsed:10}),'BR-01')));
+test('TC-04 league review outside window warns',()=>assert(has(v({initiator:'League'}),'BR-02')));
+test('TC-05 unknown type rejected',()=>assert(has(v({type:'Icing'}),'BR-03')));
+test('TC-06 offside needs a goal on the ice',()=>assert(has(v({onIce:'No goal'}),'BR-04')));
+test('TC-07 interference allowed on a no-goal call',()=>assert.equal(v({type:'Goaltender interference',onIce:'No goal'}).errors.length,0));
+test('TC-08 puck over glass needs a called penalty',()=>assert(has(v({type:'Puck over glass'}),'BR-04')));
+test('TC-09 duplicate review at same stoppage rejected',()=>assert(has(v({},[base]),'BR-05')));
+test('TC-10 missing ruling rejected',()=>assert(has(v({ruling:''}),'BR-06')));
+test('TC-11 regular-season overtime capped at 5:00',()=>assert(has(v({period:4,elapsed:400,initiator:'League'}),'BR-07')));
+test('TC-12 playoff overtime allows 20:00',()=>assert.equal(v({period:4,elapsed:400,initiator:'League'},[],{playoffs:true}).errors.length,0));
+test('TC-13 first failed challenge is 2 minutes',()=>assert.equal(v({ruling:'Stands'}).penaltyMinutes,2));
+test('TC-14 second failed challenge is 4 minutes',()=>assert.equal(v({ruling:'Stands',elapsed:900},[{...base,ruling:'Stands'}]).penaltyMinutes,4));
+test('TC-15 successful challenge has no penalty',()=>assert.equal(v({}).penaltyMinutes,0));
+test('TC-16 replay: penalty rule matches the recorded penalty on every failed challenge',()=>{
+  const [head,...rows]=fs.readFileSync(__dirname+'/../data/challenges.csv','utf8').trim().split(/\r?\n/).map(l=>l.split(','));
+  const all=rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]])));
+  const log=all.filter(r=>r.initiator!=='League').map(r=>({game:r.game_id,team:r.team,period:+r.period,elapsed:+r.period_seconds,initiator:'Coach',ruling:r.outcome==='Successful'?'Overturned':'Stands',rec:r}));
+  const failed=log.filter(x=>x.ruling==='Stands'), bad=failed.filter(x=>validate({...x,type:'Offside',onIce:'Goal'},log.filter(y=>y!==x)).penaltyMinutes!==Number(x.rec.penalty_minutes));
+  console.log(`replayed ${failed.length} failed challenges, ${bad.length} mismatches`);
+  assert.equal(bad.length,0);
+});

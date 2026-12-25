@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coach's Challenge review log (independent prototype)</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;background:#fcfcfb;color:#0b0b0b}main{max-width:1000px;margin:auto;padding:24px}
+h1{margin:0}p.sub{color:#52514e}nav button{margin-right:6px}button{font:inherit;padding:7px 14px;border:1px solid #2a78d6;background:#fff;color:#0b0b0b;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button.primary{background:#2a78d6;color:#fff}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#52514e}input,select{font:inherit;padding:6px;border:1px solid #c9c8c0;border-radius:5px}
+.err{color:#b3261e}.warn{color:#8a5a00}.ok{color:#146c2e}.tiles{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.tile{border:1px solid #e1e0d9;border-radius:8px;padding:12px 18px}.tile b{display:block;font-size:26px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e1e0d9;padding:6px;text-align:left}.scroll{overflow-x:auto}.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 130px;gap:10px;align-items:center;margin:6px 0;font-size:13px}.bar i{display:block}.bar em{display:block;height:16px;background:#2a78d6;border-radius:0 4px 4px 0}
+</style></head><body><main>
+<h1>Coach's Challenge review log</h1><p class="sub">Independent portfolio prototype by Sharon Smith. Not affiliated with or endorsed by the NHL. Entries stay in this browser tab only.</p>
+<nav><button id="t1" aria-pressed="true">Log a review</button><button id="t2" aria-pressed="false">History and reporting</button></nav>
+<section id="s1"><form id="f">
+<label>Game<input name="game" placeholder="e.g. TOR at NYR 2026-12-01"></label><label>Team<input name="team" placeholder="NYR" maxlength="3"></label>
+<label>Period (4 = first overtime)<input name="period" type="number" value="1" min="1"></label><label>Time elapsed (mm:ss)<input name="time" value="10:00"></label>
+<label>Game type<select name="stage"><option>Regular season</option><option>Playoffs</option></select></label><label>Started by<select name="initiator"><option>Coach</option><option>League</option></select></label>
+<label>Challenge type<select name="type"></select></label><label>On-ice call<select name="onIce"><option value="">Choose</option><option>Goal</option><option>No goal</option><option>Penalty</option></select></label>
+<label>Ruling<select name="ruling"><option value="">Choose</option><option>Overturned</option><option>Stands</option></select></label>
+<div><button class="primary">Save review</button></div></form><div id="msg" role="status"></div>
+<div class="scroll"><table id="log"></table></div><button id="csv" type="button">Export session log (CSV)</button></section>
+<section id="s2" hidden><form id="flt"><label>Season<select name="season"></select></label><label>Type<select name="type"></select></label><label>Team<select name="team"></select></label></form>
+<div class="tiles" id="tiles"></div><h2 style="font-size:17px">Coach challenge success rate by type</h2><div id="bars"></div><p class="sub" id="note"></p><div class="scroll"><table id="hist"></table></div></section>
+</main><script>
+/*RULES*/
+const DATA=/*DATA*/[];
+const $=s=>document.querySelector(s), log=[];
+const table=(el,head,rows)=>{el.replaceChildren();[head,...rows].forEach((r,i)=>{const tr=el.insertRow();r.forEach(v=>{const c=document.createElement(i?'td':'th');c.textContent=v??'';tr.append(c)})})};
+const opts=(sel,list,all)=>{(all?[all,...list]:list).forEach(v=>sel.add(new Option(v)))};
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+opts(f.elements.type,TYPES);
+f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const m=/^(\d{1,2}):([0-5]\d)$/.exec(d.time);
+ const r={game:d.game.trim(),team:d.team.trim().toUpperCase(),period:Number(d.period),elapsed:m?+m[1]*60+ +m[2]:-1,initiator:d.initiator,type:d.type,onIce:d.onIce,ruling:d.ruling};
+ const v=validate(r,log,{playoffs:d.stage==='Playoffs'}), box=$('#msg');box.replaceChildren();
+ const say=(c,t)=>{const p=document.createElement('p');p.className=c;p.textContent=t;box.append(p)};
+ v.errors.forEach(x=>say('err','Not saved: '+x));v.warnings.forEach(x=>say('warn','Check: '+x));
+ if(!v.errors.length){r.penalty=v.penaltyMinutes;log.push(r);say('ok',r.penalty?`Saved. ${r.penalty}-minute delay of game penalty applies (BR-08).`:'Saved. No penalty.');draw()}};
+const draw=()=>table($('#log'),['Game','Team','Period','Time','Started by','Type','On-ice','Ruling','Penalty min'],log.map(r=>[r.game,r.team,r.period,mmss(r.elapsed),r.initiator,r.type,r.onIce,r.ruling,r.penalty]));
+draw();
+$('#csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const k=['game','team','period','elapsed','initiator','type','onIce','ruling','penalty'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[k,...log.map(r=>k.map(x=>r[x]))].map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='review_log.csv';a.click()};
+const F=$('#flt').elements, uniq=i=>[...new Set(DATA.map(r=>r[i]))].filter(Boolean).sort();
+opts(F.season,uniq(1),'All');opts(F.type,uniq(9),'All');opts(F.team,uniq(8),'All');
+const show=()=>{const rows=DATA.filter(r=>(F.season.value==='All'||r[1]===F.season.value)&&(F.type.value==='All'||r[9]===F.type.value)&&(F.team.value==='All'||r[8]===F.team.value));
+ const co=rows.filter(r=>r[7]!=='League'),w=co.filter(r=>r[10]==='Successful').length;
+ $('#tiles').replaceChildren(...[['Reviews',rows.length],['Coach challenges',co.length],['Success rate',co.length?Math.round(100*w/co.length)+'%':'n/a'],['Failed',co.length-w]].map(([k,v])=>{const d=document.createElement('div');d.className='tile';const b=document.createElement('b');b.textContent=v;d.append(b,k);return d}));
+ $('#bars').replaceChildren(...TYPES.map(k=>{const s=co.filter(r=>r[9]===k),n=s.filter(r=>r[10]==='Successful').length,p=s.length?Math.round(100*n/s.length):0;const d=document.createElement('div');d.className='bar';d.title=`${k}: ${n} of ${s.length} succeeded`;const l=document.createElement('span');l.textContent=k;const tr=document.createElement('i'),f=document.createElement('em');f.style.width=p+'%';tr.append(f);const v=document.createElement('span');v.textContent=s.length?`${p}% (${n} of ${s.length})`:'none';d.append(l,tr,v);return d}));
+ $('#note').textContent=`Newest 100 of ${rows.length} matching reviews. League-started reviews have no coded outcome in the public feed.`;
+ table($('#hist'),['ID','Date','Game','Period','Time','Started by','Team','Type','Outcome'],rows.slice(-100).reverse().map(r=>[r[0],r[2],r[3]+' at '+r[4],r[5],mmss(r[6]),r[7],r[8],r[9],r[10]]))};
+$('#flt').onchange=show;show();
+for(const [b,o] of [['t1','s1'],['t2','s2']]) $('#'+b).onclick=()=>{for(const [x,y] of [['t1','s1'],['t2','s2']]){$('#'+x).setAttribute('aria-pressed',x===b);$('#'+y).hidden=y!==o}};
+</script></body></html>
