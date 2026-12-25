@@ -1,6 +1,6 @@
 # NHL Coach's Challenge: a business analyst case study
 
-**[▶ Open the live dashboard](https://smithoshayra-tech.github.io/NHL-Coachs-Challenge-Analysis/dashboard/)** &nbsp;|&nbsp; **[📊 View the slides](docs/coach_challenge_ba_deck.pdf)** &nbsp;|&nbsp; [Download PowerPoint](docs/coach_challenge_ba_deck.pptx) &nbsp;|&nbsp; [Requirements](docs/requirements.md) &nbsp;|&nbsp; [Traceability matrix](docs/traceability_matrix.xlsx)
+**[▶ Open the live dashboard](https://smithoshayra-tech.github.io/NHL-Coachs-Challenge-Analysis/dashboard/)** &nbsp;|&nbsp; **[📊 View the slides](docs/coach_challenge_ba_deck.pdf)** &nbsp;|&nbsp; [Download PowerPoint](docs/coach_challenge_ba_deck.pptx) &nbsp;|&nbsp; [Requirements](docs/requirements.md) &nbsp;|&nbsp; [Traceability matrix](docs/traceability_matrix.md)
 
 Independent portfolio project by Sharon Smith. Not affiliated with or endorsed by the NHL.
 
@@ -17,7 +17,7 @@ Independent portfolio project by Sharon Smith. Not affiliated with or endorsed b
 | Deliverable | File |
 |---|---|
 | Requirements and stakeholder questions | [docs/requirements.md](docs/requirements.md) |
-| Traceability matrix (requirement, rule, design, test) | [docs/traceability_matrix.xlsx](docs/traceability_matrix.xlsx) |
+| Traceability matrix (requirement, rule, design, test) | [View](docs/traceability_matrix.md), [Excel](docs/traceability_matrix.xlsx) |
 | Slide deck | [View PDF](docs/coach_challenge_ba_deck.pdf), [PowerPoint](docs/coach_challenge_ba_deck.pptx) |
 | Findings, data quality and limits | [docs/findings.md](docs/findings.md) |
 | Data dictionary and cleaning log | [docs/data_dictionary.md](docs/data_dictionary.md), [data/cleaning_log.csv](data/cleaning_log.csv) |
